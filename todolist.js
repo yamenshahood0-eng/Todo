@@ -1,50 +1,52 @@
-const creat = document.getElementById("creat");
-const test = document.getElementById("inp");
+const inp = document.getElementById("input");
+const add = document.getElementById("add");
 const ul = document.querySelector("ul");
-let edit = null;
 
-creat.addEventListener("click", () => {
-    const result = test.value.trim();
+let edit = null;
+add.addEventListener("click", () => {
+    const result = inp.value.trim();
     if (edit !== null && result !== "") {
-        edit.textContent = result;
+        edit.firstChild.nodeValue = result;
         edit = null;
-        test.value = "";
-      creat.textContent="+ Add";
+        inp.value = "";
+        add.innerHTML = "+ Add";
 
     }
-
     else {
-
-        if (result !== "") {
+        if (result === "") { alert("Add your Tasks") }
+        else {
             const li = document.createElement("li");
-            const del = document.createElement("button");
-            del.innerHTML = "Delet";
-            del.classList.add("del")
-            const update = document.createElement("button");
-            update.innerHTML = "Update";
-            update.classList.add("Update")
-            let span = document.createElement("span");
-            span.textContent = result;
+            li.innerHTML = result;
             ul.appendChild(li);
-            li.append(span);
-            li.append(del);
-            li.append(update);
-            del.addEventListener("click", () => {
-                  creat.textContent="+ Add";
+
+            const span1 = document.createElement("span");
+            span1.innerHTML = "\u00d7"
+            li.appendChild(span1);
+            const span2 = document.createElement("span");
+            span2.innerHTML = "\u270F\uFE0F";
+            li.appendChild(span2);
+            const span3 = document.createElement("span");
+            span3.innerHTML = "\u2713";
+            li.appendChild(span3);
+
+            span1.addEventListener("click", () => {
                 li.remove();
-                test.value = "";
-                if (edit === span) {
-                    edit = null;
-                    test.value = "";
-                }
             });
-            update.addEventListener("click", () => {
-                creat.textContent="Save";
-                test.value = span.textContent;
-                edit = span;
-                test.focus();
-            });
-            test.value = "";
+
+
+            span2.addEventListener("click", () => {
+                add.textContent = "Save";
+                inp.value = li.firstChild.nodeValue;
+                edit = li;
+                inp.focus();
+            })
+            span3.addEventListener("click", () => {
+                span3.classList.toggle("checked");
+                li.classList.toggle("done");
+
+            })
+
         }
     }
+    inp.value = "";
 });
